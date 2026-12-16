@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+      - name: Syntax
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Tests
+        run: php tests/run.php
+      - name: Version fields agree
+        run: |
+          v=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' composer.json)
+          grep -q "'Version' => \"$v\"" ezinfo.php
+          grep -q "<version>$v</version>" extension.xml
+          grep -q "## $v " doc/CHANGELOG.md
+      - name: XML
+        run: sudo apt-get install -y libxml2-utils >/dev/null && xmllint --noout extension.xml translations/*/translation.ts
+      - name: German texts complete
+        run: python3 tool/translations.py

@@ -1,0 +1,25 @@
+{
+    "name": "se7enxweb/exp_app_connect",
+    "description": "Exponential App Connect: connects a site to the Exponential App. Registers the app's public OAuth sign-in clients, allows its browser origins (CORS) and serves the app-link files /.well-known/apple-app-site-association and /.well-known/assetlinks.json, from a Setup page or the console.",
+    "type": "exponential-extension",
+    "version": "0.1.0",
+    "keywords": ["Exponential", "extension", "app", "mobile", "oauth", "pkce", "cors", "universal links", "app links"],
+    "homepage": "https://github.com/se7enxweb/exp_app_connect",
+    "license": "GPL-2.0-or-later",
+    "authors": [{ "name": "7x", "homepage": "https://se7enx.com" }],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_app_connect/issues",
+        "source": "https://github.com/se7enxweb/exp_app_connect",
+        "docs": "https://github.com/se7enxweb/exp_app_connect/tree/main/doc"
+    },
+    "require": {
+        "php": ">=8.0",
+        "ext-json": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_app_connect",
+        "ezpublish-legacy-extension-name": "exp_app_connect"
+    }
+}
