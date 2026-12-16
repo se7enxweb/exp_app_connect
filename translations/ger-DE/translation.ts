@@ -15,8 +15,8 @@
         <translation>Diese Website in der App hinzufügen</translation>
     </message>
     <message>
-        <source>Allow these origins</source>
-        <translation>Diese Ursprünge erlauben</translation>
+        <source>Allow these origins and headers</source>
+        <translation>Diese Ursprünge und Header erlauben</translation>
     </message>
     <message>
         <source>Allowed now</source>
@@ -83,6 +83,10 @@
         <translation>Clients registrieren oder aktualisieren</translation>
     </message>
     <message>
+        <source>Response headers the app reads</source>
+        <translation>Antwort-Header, die die App liest</translation>
+    </message>
+    <message>
         <source>Settings to check</source>
         <translation>Zu prüfende Einstellungen</translation>
     </message>
@@ -121,6 +125,14 @@
     <message>
         <source>enabled</source>
         <translation>eingeschaltet</translation>
+    </message>
+    <message>
+        <source>exposed</source>
+        <translation>freigegeben</translation>
+    </message>
+    <message>
+        <source>missing:</source>
+        <translation>fehlt:</translation>
     </message>
     <message>
         <source>none</source>

@@ -13,6 +13,9 @@
 
 class expAppConnect
 {
+    /** The response headers a browser app must read (rest.ini [CorsSettings] ExposedHeaders[], empty by default). */
+    const EXPOSED_HEADERS = array( 'ETag', 'X-Request-Id', 'Retry-After', 'X-Exponential-Schema' );
+
     /** The kernel class that registers public OAuth clients (spec G2 of the app). */
     const REGISTRATION_CLASS = 'expOAuthClientRegistration';
 
@@ -282,9 +285,11 @@ class expAppConnect
     {
         $ini = eZINI::instance( 'rest.ini' );
         $origins = $ini->hasVariable( 'CorsSettings', 'AllowedOrigins' ) ? (array)$ini->variable( 'CorsSettings', 'AllowedOrigins' ) : array();
+        $exposed = $ini->hasVariable( 'CorsSettings', 'ExposedHeaders' ) ? (array)$ini->variable( 'CorsSettings', 'ExposedHeaders' ) : array();
         return array(
             'enabled' => $ini->hasVariable( 'CorsSettings', 'Cors' ) && $ini->variable( 'CorsSettings', 'Cors' ) === 'enabled',
             'origins' => array_values( array_filter( $origins, 'strlen' ) ),
+            'exposed' => array_values( array_filter( $exposed, 'strlen' ) ),
         );
     }
 
@@ -306,6 +311,17 @@ class expAppConnect
     }
 
     /**
+     * The exposed headers the app needs that rest.ini does not list (case-insensitive).
+     *
+     * @return string[]
+     */
+    public static function missingExposedHeaders( array $exposed )
+    {
+        $have = array_map( 'strtolower', $exposed );
+        return array_values( array_filter( self::EXPOSED_HEADERS, function ( $h ) use ( $have ) { return !in_array( strtolower( $h ), $have, true ); } ) );
+    }
+
+    /**
      * Adds the origins to settings/override/rest.ini.append.php through eZINI (keeps every other value of the
      * file) and switches CORS on. Returns the origins added.
      *
@@ -315,12 +331,18 @@ class expAppConnect
     {
         $state = self::corsState();
         $missing = self::missingOrigins( $origins, $state['origins'] );
-        if ( !$missing && $state['enabled'] )
+        $missingHeaders = self::missingExposedHeaders( $state['exposed'] );
+        if ( !$missing && !$missingHeaders && $state['enabled'] )
             return array();
         $ini = eZINI::instance( 'rest.ini.append.php', 'settings/override', null, null, false, true );
         $current = $ini->hasVariable( 'CorsSettings', 'AllowedOrigins' ) ? (array)$ini->variable( 'CorsSettings', 'AllowedOrigins' ) : array();
         $ini->setVariable( 'CorsSettings', 'Cors', 'enabled' );
         $ini->setVariable( 'CorsSettings', 'AllowedOrigins', array_values( array_unique( array_merge( array_filter( $current, 'strlen' ), $missing ) ) ) );
+        if ( $missingHeaders )
+        {
+            $exposed = $ini->hasVariable( 'CorsSettings', 'ExposedHeaders' ) ? (array)$ini->variable( 'CorsSettings', 'ExposedHeaders' ) : array();
+            $ini->setVariable( 'CorsSettings', 'ExposedHeaders', array_values( array_unique( array_merge( array_filter( $exposed, 'strlen' ), $missingHeaders ) ) ) );
+        }
         if ( !$ini->save( false, false, false, false, true, true ) )
             throw new RuntimeException( 'settings/override/rest.ini.append.php could not be written.' );
         eZCache::clearByTag( 'ini' );

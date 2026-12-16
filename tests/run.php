@@ -73,6 +73,8 @@ check( 'origin with path refused', !expAppConnect::isOrigin( 'https://se7enxweb.
 check( 'missing origins', expAppConnect::missingOrigins( array( 'https://a.example', 'https://b.example/' ), array( 'https://A.example' ) ) === array( 'https://b.example' ) );
 check( 'wildcard allows all', expAppConnect::missingOrigins( array( 'https://a.example' ), array( '*' ) ) === array() );
 
+check( 'exposed headers missing', expAppConnect::missingExposedHeaders( array( 'etag' ) ) === array( 'X-Request-Id', 'Retry-After', 'X-Exponential-Schema' ) );
+
 // client plan
 $plan = expAppConnect::clientPlan( $base, array() );
 check( 'plan: create', $plan[0]['action'] === 'create' );

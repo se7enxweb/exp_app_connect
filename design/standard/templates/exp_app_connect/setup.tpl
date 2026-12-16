@@ -79,10 +79,12 @@
         <dd>{if $cors_origins|count}{foreach $cors_origins as $eac_o}<code class="a4-code">{$eac_o|wash}</code> {/foreach}{else}{'none'|i18n( 'extension/exp_app_connect' )}{/if}</dd>
         <dt>{'Needed by the app'|i18n( 'extension/exp_app_connect' )}</dt>
         <dd>{foreach $settings.origins as $eac_o}<code class="a4-code">{$eac_o|wash}</code> {/foreach}</dd>
+        <dt>{'Response headers the app reads'|i18n( 'extension/exp_app_connect' )}</dt>
+        <dd>{if $cors_missing_headers|count}{'missing:'|i18n( 'extension/exp_app_connect' )} {foreach $cors_missing_headers as $eac_h}<code class="a4-code">{$eac_h|wash}</code> {/foreach}{else}<span class="a4-tag is-ok">{'exposed'|i18n( 'extension/exp_app_connect' )}</span>{/if}</dd>
     </dl>
-    {if or( $cors_missing|count, $cors_enabled|not )}
+    {if or( $cors_missing|count, $cors_missing_headers|count, $cors_enabled|not )}
     <form method="post" action={'exp_app_connect/setup'|ezurl}>
-        <button type="submit" class="a4-btn a4-btn-primary" name="WriteCorsButton">{'Allow these origins'|i18n( 'extension/exp_app_connect' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="WriteCorsButton">{'Allow these origins and headers'|i18n( 'extension/exp_app_connect' )}</button>
         <span class="a4-meta">{'Writes settings/override/rest.ini.append.php and keeps its other values.'|i18n( 'extension/exp_app_connect' )}</span>
     </form>
     {/if}

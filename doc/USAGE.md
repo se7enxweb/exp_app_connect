@@ -26,7 +26,7 @@ A white-label build lists its own ids, scheme, redirect addresses and origins he
 |---|---|
 | `./console ext:exp_app_connect:status` | shows every part, and what is missing |
 | `./console ext:exp_app_connect:clients [--apply]` | registers or updates the public clients. Without `--apply` it only shows the plan. |
-| `./console ext:exp_app_connect:cors [--apply]` | allows the origins in `settings/override/rest.ini.append.php`. Without `--apply` it only shows them. |
+| `./console ext:exp_app_connect:cors [--apply]` | allows the origins, and exposes `ETag`, `X-Request-Id`, `Retry-After` and `X-Exponential-Schema`, in `settings/override/rest.ini.append.php` (`[CorsSettings]`). Without `--apply` it only shows them. |
 | `./console ext:exp_app_connect:wellknown [--write=<web root>]` | prints the app-link files, or writes them as static files for servers without the kernel hook |
 
 Every change is written to the audit (`exp-app-connect`).

@@ -59,6 +59,7 @@ $tpl->setVariable( 'plan', expAppConnect::clientPlan( $settings, expAppConnect::
 $tpl->setVariable( 'cors_enabled', $cors['enabled'] );
 $tpl->setVariable( 'cors_origins', $cors['origins'] );
 $tpl->setVariable( 'cors_missing', expAppConnect::missingOrigins( $settings['origins'], $cors['origins'] ) );
+$tpl->setVariable( 'cors_missing_headers', expAppConnect::missingExposedHeaders( $cors['exposed'] ) );
 $tpl->setVariable( 'aasa', $aasa === null ? '' : json_encode( $aasa, $json ) );
 $tpl->setVariable( 'asset_links', $assetLinks === null ? '' : json_encode( $assetLinks, $json ) );
 $tpl->setVariable( 'site_url', $siteUrl );
