@@ -62,7 +62,7 @@ $tpl->setVariable( 'cors_missing', expAppConnect::missingOrigins( $settings['ori
 $tpl->setVariable( 'aasa', $aasa === null ? '' : json_encode( $aasa, $json ) );
 $tpl->setVariable( 'asset_links', $assetLinks === null ? '' : json_encode( $assetLinks, $json ) );
 $tpl->setVariable( 'site_url', $siteUrl );
-$tpl->setVariable( 'add_site_link', expAppConnect::addSiteLink( $settings['url_scheme'], $siteUrl ) );
+$tpl->setVariable( 'add_site_link', expAppConnect::addSiteLink( $settings['web_app_url'], $siteUrl ) );
 
 $Result = array();
 $Result['content'] = $tpl->fetch( 'design:exp_app_connect/setup.tpl' );

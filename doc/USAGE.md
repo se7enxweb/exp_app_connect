@@ -8,7 +8,7 @@ Change them in `settings/override/exp_app_connect.ini.append.php` or a siteacces
 |---|---|---|---|
 | `[AppSettings]` | `AppName` | `Exponential` | the app's name on the Setup page |
 | | `StoreLinks[<name>]` | GitHub releases, web demo | where people get the app |
-| | `UrlScheme` | `earth.exponential.app` | the app's scheme; `<scheme>:/add-site?url=<site>` adds this site in the app |
+| | `WebAppUrl` | the web demo | the web build. `<WebAppUrl>#/add-site?url=<site>` opens it with this site ready to add. |
 | `[OAuthSettings]` | `Clients[<id>]` | `exponential-app` | the public clients to register, by client id |
 | | `RedirectUris_<id>[]` | native scheme, `http://127.0.0.1:47913/oauth/callback`, the web demo's `auth.html` | the redirect addresses of a client. The kernel compares them character by character. |
 | | `OwnerId` | `14` | the user who owns the clients |

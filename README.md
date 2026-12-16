@@ -12,7 +12,7 @@ macOS, Windows, Linux and the web) and to white-label builds of it. It covers th
   `/.well-known/assetlinks.json` (Android) from the settings.
 
 All of it runs from **Setup > App Connect** or from the console (`ext:exp_app_connect:status|clients|cors|wellknown`).
-The Setup page also shows a link that adds this site to the app in one tap.
+The Setup page also shows a link that opens the web app with this site ready to add.
 
 | | |
 |---|---|

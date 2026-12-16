@@ -41,7 +41,7 @@ class expAppConnect
         return array(
             'app_name' => (string)$get( 'AppSettings', 'AppName', 'Exponential' ),
             'store_links' => array_filter( (array)$get( 'AppSettings', 'StoreLinks', array() ), 'strlen' ),
-            'url_scheme' => (string)$get( 'AppSettings', 'UrlScheme', 'earth.exponential.app' ),
+            'web_app_url' => (string)$get( 'AppSettings', 'WebAppUrl', 'https://se7enxweb.github.io/exponential-app/' ),
             'clients' => $clients,
             'owner_id' => (int)$get( 'OAuthSettings', 'OwnerId', 14 ),
             'origins' => array_values( array_filter( (array)$get( 'CorsSettings', 'Origins', array() ), 'strlen' ) ),
@@ -329,9 +329,12 @@ class expAppConnect
 
     // ------------------------------------------------------------------ the "add this site" link
 
-    /** <scheme>:/add-site?url=<site> opens the app with this site (spec route /add-site). */
-    public static function addSiteLink( $scheme, $siteUrl )
+    /**
+     * <web app>#/add-site?url=<site> opens the web build of the app with this site to add (app route /add-site).
+     * The native apps take the same route once the app-link files of this site are live.
+     */
+    public static function addSiteLink( $webAppUrl, $siteUrl )
     {
-        return $scheme . ':/add-site?url=' . rawurlencode( rtrim( (string)$siteUrl, '/' ) );
+        return rtrim( (string)$webAppUrl, '/' ) . '/#/add-site?url=' . rawurlencode( rtrim( (string)$siteUrl, '/' ) );
     }
 }

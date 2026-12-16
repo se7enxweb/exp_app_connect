@@ -11,8 +11,8 @@ AppName=Exponential
 StoreLinks[]
 StoreLinks[github]=https://github.com/se7enxweb/exponential-app/releases/latest
 StoreLinks[web]=https://se7enxweb.github.io/exponential-app/
-# The URL scheme of the app: <scheme>:/add-site?url=<this site> opens the app with this site
-UrlScheme=earth.exponential.app
+# The web build of the app: <WebAppUrl>#/add-site?url=<this site> opens it with this site added
+WebAppUrl=https://se7enxweb.github.io/exponential-app/
 
 # The public OAuth clients the app signs in with (spec G2 of the app: the kernel matches redirect URIs exactly).
 # One client per row: Clients[<id>]=<name>, RedirectUris_<id>[]=<uri>.

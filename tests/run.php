@@ -25,7 +25,7 @@ function check( $name, $ok )
 }
 
 $base = array(
-    'app_name' => 'Exponential', 'store_links' => array(), 'url_scheme' => 'earth.exponential.app',
+    'app_name' => 'Exponential', 'store_links' => array(), 'web_app_url' => 'https://se7enxweb.github.io/exponential-app/',
     'clients' => array( 'exponential-app' => array( 'name' => 'Exponential App', 'redirect_uris' => array(
         'earth.exponential.app:/oauth/callback', 'http://127.0.0.1:47913/oauth/callback', 'https://se7enxweb.github.io/exponential-app/auth.html' ) ) ),
     'owner_id' => 14, 'origins' => array( 'https://se7enxweb.github.io' ),
@@ -86,7 +86,7 @@ check( 'no kernel: no registration', !expAppConnect::kernelSupportsPublicClients
 check( 'no kernel: apply explains', strpos( implode( ' ', expAppConnect::applyClientPlan( $plan, $base ) ), '6.0.15' ) !== false );
 
 // add-site link
-check( 'add-site link', expAppConnect::addSiteLink( 'earth.exponential.app', 'https://www.example.com/' ) === 'earth.exponential.app:/add-site?url=https%3A%2F%2Fwww.example.com' );
+check( 'add-site link', expAppConnect::addSiteLink( 'https://se7enxweb.github.io/exponential-app/', 'https://www.example.com/' ) === 'https://se7enxweb.github.io/exponential-app/#/add-site?url=https%3A%2F%2Fwww.example.com' );
 
 echo $failures ? "$failures of $count failed\n" : "PASS $count checks\n";
 exit( $failures ? 1 : 0 );
