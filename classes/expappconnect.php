@@ -231,8 +231,10 @@ class expAppConnect
             $client = ezpRestClient::fetchByClientId( $id );
             if ( !$client )
                 continue;
-            $uris = $client->hasAttribute( 'redirect_uris' ) ? preg_split( '/\R/', (string)$client->attribute( 'redirect_uris' ), -1, PREG_SPLIT_NO_EMPTY ) : array( (string)$client->attribute( 'endpoint_uri' ) );
-            $out[$id] = array( 'public' => (string)$client->attribute( 'client_secret' ) === '', 'redirect_uris' => $uris );
+            // Exponential 6.0.15 (public OAuth clients): every redirect URI of the client and whether it is public
+            $uris = method_exists( $client, 'redirectUris' ) ? (array)$client->redirectUris() : array( (string)$client->attribute( 'endpoint_uri' ) );
+            $public = method_exists( $client, 'isPublic' ) ? (bool)$client->isPublic() : (string)$client->attribute( 'client_secret' ) === '';
+            $out[$id] = array( 'public' => $public, 'redirect_uris' => array_values( $uris ) );
         }
         return $out;
     }
@@ -264,8 +266,8 @@ class expAppConnect
             elseif ( $row['action'] === 'update' )
             {
                 $client = ezpRestClient::fetchByClientId( $row['id'] );
-                $r = $class::setRedirectUris( $client, $row['redirect_uris'] );
-                $errors = is_array( $r ) && isset( $r['errors'] ) ? $r['errors'] : array();
+                // returns the problems, an empty list when the URIs were stored
+                $errors = $client ? (array)$class::setRedirectUris( $client, $row['redirect_uris'] ) : array( 'The client is gone.' );
                 $messages[] = $errors ? "{$row['id']}: " . implode( ' ', $errors ) : "Updated the redirect URIs of {$row['id']}.";
             }
             elseif ( $row['action'] === 'conflict' )

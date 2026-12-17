@@ -25,7 +25,12 @@
 |---|---|
 | Register the app's sign-in clients | the kernel class `expOAuthClientRegistration` (Exponential 6.0.15 with public OAuth clients, upgrade step `6.0.15-oauth-public-clients`). Without it the page says so and registers nothing. People can then sign in with a personal API key. |
 | Allow browser origins | `rest.ini [CorsSettings]` (every 6.x kernel). The page writes `settings/override/rest.ini.append.php` and keeps the file's other values. |
-| `/.well-known/*` app-link files | the kernel's well-known hook, `rest.ini [WellKnownSettings] Map[]`, which this extension fills in. Without the hook, write the two files as static files: `./console ext:exp_app_connect:wellknown --write=<web root>`. Run it again after changing the settings. The REST routes `/api/appconnect/v1/apple-app-site-association` and `/api/appconnect/v1/assetlinks.json` always answer. |
+| `/.well-known/*` app-link files | the kernel's well-known hook `rest.ini [WellKnownSettings] Map[]` (Exponential 6.0.15), which this extension fills in. On an older kernel, write the two files as static files: `./console ext:exp_app_connect:wellknown --write=<web root>`. Run it again after changing the settings. The REST routes `/api/appconnect/v1/apple-app-site-association` and `/api/appconnect/v1/assetlinks.json` always answer. |
+
+## Further reading
+
+The kernel guide [OAuth for apps](https://github.com/se7enxweb/exponential/blob/main/doc/eng-us/headless/oauth-for-apps.md)
+describes public clients, the redirect rules, the metadata and the CORS settings this extension writes.
 
 ## Web server
 
