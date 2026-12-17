@@ -175,6 +175,16 @@ class expAppConnect
 
     // ------------------------------------------------------------------ OAuth clients (kernel G2)
 
+    /**
+     * The OAuth clients are persistent objects of the REST layer; outside a REST request (the administration, the
+     * console) its database and session callbacks are registered on first use. Loading ezpRestDbConfig does that.
+     */
+    public static function ensureRestSession()
+    {
+        if ( class_exists( 'ezpRestDbConfig' ) && method_exists( 'ezpRestDbConfig', 'registerCallbacks' ) )
+            ezpRestDbConfig::registerCallbacks();
+    }
+
     /** True when the kernel can register public clients. */
     public static function kernelSupportsPublicClients()
     {
@@ -226,6 +236,7 @@ class expAppConnect
         $out = array();
         if ( !class_exists( 'ezpRestClient' ) )
             return $out;
+        self::ensureRestSession();
         foreach ( array_keys( $s['clients'] ) as $id )
         {
             $client = ezpRestClient::fetchByClientId( $id );
@@ -248,6 +259,7 @@ class expAppConnect
     {
         if ( !self::kernelSupportsPublicClients() )
             return array( 'This kernel cannot register public OAuth clients yet (needs Exponential 6.0.15 with public client support, the upgrade step 6.0.15-oauth-public-clients).' );
+        self::ensureRestSession();
         $class = self::REGISTRATION_CLASS;
         $messages = array();
         foreach ( $plan as $row )
