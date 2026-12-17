@@ -10,6 +10,7 @@
  */
 
 /** @var eZModule $Module */
+$Module = $Params['Module'];
 $settings = expAppConnect::settings();
 $messages = array();
 $errors = array();
