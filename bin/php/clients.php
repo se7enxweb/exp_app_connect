@@ -29,10 +29,19 @@ if ( !$options['apply'] )
     $script->shutdown( 0 );
 }
 $failed = false;
-foreach ( expAppConnect::applyClientPlan( $plan, $s ) as $m )
+try
 {
-    $cli->output( $m );
-    $failed = $failed || stripos( $m, 'cannot' ) !== false;
+    foreach ( expAppConnect::applyClientPlan( $plan, $s ) as $m )
+    {
+        $cli->output( $m );
+        $failed = $failed || stripos( $m, 'cannot' ) !== false;
+    }
+}
+catch ( Exception $e )
+{
+    // a refusal of the database (a missing table or sequence of the kernel's OAuth schema) is reported, not hidden
+    $cli->error( 'The kernel could not store the client: ' . $e->getMessage() );
+    $script->shutdown( 1 );
 }
 eZAudit::writeAudit( 'exp-app-connect', array( 'action' => 'register-clients', 'via' => 'console' ) );
 $script->shutdown( $failed ? 1 : 0 );

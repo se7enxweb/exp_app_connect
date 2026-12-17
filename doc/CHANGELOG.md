@@ -9,3 +9,5 @@
 - Added: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` from the settings, as REST
   routes for the kernel's well-known hook, plus a static-file fallback.
 - Added: English and German texts, and tests that need no database.
+- Tested on an Exponential 6.0.15 installation (PostgreSQL): the Setup page in light and dark at 1440 px and at 960 px
+  with 200 % zoom, the console status and the client plan.
