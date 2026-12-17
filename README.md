@@ -17,7 +17,7 @@ The Setup page also shows a link that opens the web app with this site ready to 
 | | |
 |---|---|
 | Requires | Exponential 6.0.15 or later with public OAuth clients (upgrade step `6.0.15-oauth-public-clients`) for sign-in, and the kernel's well-known hook for the app-link files. Earlier kernels still get the CORS part and the static-file fallback. |
-| PHP | 8.0 to 8.5 |
+| PHP | 8.0 to 8.6 |
 | License | GPL-2.0-or-later |
 
 Install: [doc/INSTALL.md](doc/INSTALL.md). Settings and console: [doc/USAGE.md](doc/USAGE.md). Changes:
